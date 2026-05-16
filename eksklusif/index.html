@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris Eksklusif</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app app-exclusive">
+    <header class="header">
+      <h1>TETRIS EKSKLUSIF</h1>
+      <p class="subtitle">Papan 20×80 · Bom · Bom es</p>
+      <p class="nav-back"><a href="../index.html">← Pilih mode</a></p>
+    </header>
+
+    <main class="game-layout">
+      <aside class="panel panel-left">
+        <section class="stat-card">
+          <h2>Skor</h2>
+          <p class="stat-value" id="score">0</p>
+        </section>
+        <section class="stat-card accent-bomb">
+          <h2>Bonus bom</h2>
+          <p class="stat-value" id="bonus">0</p>
+        </section>
+        <section class="stat-card">
+          <h2>Level</h2>
+          <p class="stat-value" id="level">1</p>
+        </section>
+        <section class="stat-card">
+          <h2>Baris</h2>
+          <p class="stat-value" id="lines">0</p>
+        </section>
+        <section class="stat-card highlight">
+          <h2>Rekor</h2>
+          <p class="stat-value" id="highScore">0</p>
+        </section>
+        <section class="stat-card timer-card">
+          <h2>Level berikutnya</h2>
+          <p class="stat-value timer" id="levelTimer">2:00</p>
+        </section>
+      </aside>
+
+      <div class="board-column">
+        <div class="board-wrap">
+          <div id="boardScroll" class="board-scroll">
+            <canvas id="board" width="200" height="800" aria-label="Papan 20 kali 80"></canvas>
+          </div>
+          <div id="overlay" class="overlay hidden">
+            <div class="overlay-box">
+              <h2 id="overlayTitle">Jeda</h2>
+              <p id="overlayText">Tekan P untuk lanjut</p>
+              <button type="button" id="overlayBtn" class="btn">Lanjutkan</button>
+            </div>
+          </div>
+        </div>
+        <p class="board-size-label">20 lebar × 80 tinggi</p>
+      </div>
+
+      <aside class="panel panel-right">
+        <section class="preview-card">
+          <h2>Berikutnya</h2>
+          <canvas id="next" width="100" height="280" aria-hidden="true"></canvas>
+        </section>
+        <section class="preview-card hold-card">
+          <h2>Tahan (C)</h2>
+          <canvas id="hold" width="100" height="100" aria-hidden="true"></canvas>
+        </section>
+        <section class="controls-card features-card">
+          <h2>Fitur eksklusif</h2>
+          <ul>
+            <li><span class="tag bomb">💣</span> Hancurkan blok sekitar + bonus</li>
+            <li><span class="tag ice">❄</span> Bekukan blok — cair saat 1 baris penuh</li>
+          </ul>
+        </section>
+        <section class="controls-card">
+          <h2>Kontrol</h2>
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd> Geser</li>
+            <li><kbd>↑</kbd> Putar</li>
+            <li><kbd>↓</kbd> Jatuh 1 kotak</li>
+            <li><kbd>Spasi</kbd> Jatuh instan</li>
+            <li><kbd>C</kbd> Tahan (bukan bom/es)</li>
+            <li><kbd>P</kbd> Jeda</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <button type="button" id="btnStart" class="btn btn-primary">Mulai / Ulang</button>
+      <button type="button" id="btnPause" class="btn">Jeda (P)</button>
+      <span class="status" id="status">Tekan Mulai untuk bermain</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

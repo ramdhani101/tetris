@@ -1,0 +1,121 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Outfit", system-ui, sans-serif;
+  background: #0c0e14;
+  color: #e8ecf4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(#2a3348 1px, transparent 1px),
+    linear-gradient(90deg, #2a3348 1px, transparent 1px);
+  background-size: 48px 48px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.hub {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 720px);
+  text-align: center;
+}
+
+.hub h1 {
+  font-size: clamp(2.2rem, 6vw, 3rem);
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  background: linear-gradient(135deg, #5eead4, #818cf8, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hub > header > p {
+  margin-top: 0.5rem;
+  color: #8b95ab;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.mode-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid #2a3348;
+  background: #151922;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.mode-card:hover {
+  transform: translateY(-4px);
+  border-color: #5eead4;
+  box-shadow: 0 20px 48px rgba(94, 234, 212, 0.12);
+}
+
+.mode-exclusive:hover {
+  border-color: #c084fc;
+  box-shadow: 0 20px 48px rgba(192, 132, 252, 0.15);
+}
+
+.mode-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background: #1e2433;
+  color: #5eead4;
+  margin-bottom: 0.75rem;
+}
+
+.mode-badge.exclusive {
+  color: #c084fc;
+}
+
+.mode-card h2 {
+  font-size: 1.35rem;
+  margin-bottom: 0.5rem;
+}
+
+.mode-card p {
+  font-size: 0.9rem;
+  color: #8b95ab;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.mode-cta {
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #5eead4;
+}
+
+.mode-exclusive .mode-cta {
+  color: #c084fc;
+}

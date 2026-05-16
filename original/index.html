@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris Original</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="header">
+      <h1>TETRIS ORIGINAL</h1>
+      <p class="subtitle">Kelas Menengah · Level naik tiap 2 menit</p>
+      <p class="nav-back"><a href="../index.html">← Pilih mode</a></p>
+    </header>
+
+    <main class="game-layout">
+      <aside class="panel panel-left">
+        <section class="stat-card">
+          <h2>Skor</h2>
+          <p class="stat-value" id="score">0</p>
+        </section>
+        <section class="stat-card">
+          <h2>Level</h2>
+          <p class="stat-value" id="level">1</p>
+        </section>
+        <section class="stat-card">
+          <h2>Baris</h2>
+          <p class="stat-value" id="lines">0</p>
+        </section>
+        <section class="stat-card highlight">
+          <h2>Rekor</h2>
+          <p class="stat-value" id="highScore">0</p>
+        </section>
+        <section class="stat-card timer-card">
+          <h2>Level berikutnya</h2>
+          <p class="stat-value timer" id="levelTimer">2:00</p>
+        </section>
+      </aside>
+
+      <div class="board-wrap">
+        <canvas id="board" width="300" height="600" aria-label="Papan permainan Tetris"></canvas>
+        <div id="overlay" class="overlay hidden">
+          <div class="overlay-box">
+            <h2 id="overlayTitle">Jeda</h2>
+            <p id="overlayText">Tekan P untuk lanjut</p>
+            <button type="button" id="overlayBtn" class="btn">Lanjutkan</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="panel panel-right">
+        <section class="preview-card">
+          <h2>Berikutnya</h2>
+          <canvas id="next" width="120" height="360" aria-hidden="true"></canvas>
+        </section>
+        <section class="preview-card hold-card">
+          <h2>Tahan (C)</h2>
+          <canvas id="hold" width="120" height="120" aria-hidden="true"></canvas>
+        </section>
+        <section class="controls-card">
+          <h2>Kontrol</h2>
+          <ul>
+            <li><kbd>←</kbd><kbd>→</kbd> Geser</li>
+            <li><kbd>↑</kbd> Putar</li>
+            <li><kbd>↓</kbd> Jatuh 1 kotak</li>
+            <li><kbd>Spasi</kbd> Jatuh instan</li>
+            <li><kbd>C</kbd> Tahan blok</li>
+            <li><kbd>P</kbd> Jeda</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <button type="button" id="btnStart" class="btn btn-primary">Mulai / Ulang</button>
+      <button type="button" id="btnPause" class="btn">Jeda (P)</button>
+      <span class="status" id="status">Tekan Mulai untuk bermain</span>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
